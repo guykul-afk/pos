@@ -1,0 +1,10 @@
+mcp==1.28.1
+notebooklm-mcp==2.0.11
+fastapi==0.138.1
+uvicorn==0.49.0
+pydantic==2.13.4
+setuptools>=82.0.1
+chromadb>=0.4.24
+google-generativeai>=0.3.0
+pypdf>=4.0.0
+python-dotenv>=1.0.1

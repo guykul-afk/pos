@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+chroma_db/
+chrome_profile_notebooklm/
+.env
+.pytest_cache/
+*.pyc
