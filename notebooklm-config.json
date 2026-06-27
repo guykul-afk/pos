@@ -1,12 +1,12 @@
 {
   "headless": true,
   "debug": false,
-  "timeout": 60,
+  "timeout": 180,
   "default_notebook_id": "07063ce3-a4ac-40a4-8e0f-9b02aba3d7eb",
   "base_url": "https://notebooklm.google.com",
   "server_name": "notebooklm-mcp",
   "stdio_mode": true,
-  "streaming_timeout": 60,
+  "streaming_timeout": 180,
   "response_stability_checks": 3,
   "retry_attempts": 3,
   "auth": {
