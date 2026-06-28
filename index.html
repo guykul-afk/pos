@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכת חקר וניהול ידע מקומי (OKF)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Force Graph Library -->
+    <script src="https://unpkg.com/force-graph"></script>
+    <!-- Markdown Parser (Marked) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Chat Panel (Left) -->
+        <aside class="chat-panel">
+            <header class="panel-header">
+                <div class="header-logo">
+                    <span class="logo-icon">🔍</span>
+                    <h1>חקר ידע ושאילתות</h1>
+                </div>
+                <p class="header-subtitle">שאלות ותשובות מבוססות OKF ו-NotebookLM</p>
+            </header>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="message system-message">
+                    שלום! אני סוכן הידע שלך. שאל אותי שאלות על המושגים במאגר הידע שלך, או לחץ על מושגים בגרף כדי לראות את הקשרים ביניהם.
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <form id="chat-form" class="chat-form">
+                    <textarea 
+                        id="chat-input" 
+                        placeholder="שאל שאלה על המידע... (למשל: מהי המהפכה הקופרניקאית של קאנט?)" 
+                        rows="1" 
+                        required></textarea>
+                    <button type="submit" class="send-btn" id="send-btn" title="שלח שאילתה">
+                        <svg class="send-icon" viewBox="0 0 24 24">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Graph Visualization Panel (Right) -->
+        <main class="graph-panel">
+            <!-- Controls Overlay -->
+            <div class="graph-controls">
+                <div class="control-row">
+                    <input type="text" id="graph-search" placeholder="חפש מושג בגרף..." class="search-input">
+                    <button id="reset-zoom" class="btn-control" title="איפוס תצוגה">🎯 אפס מיקוד</button>
+                </div>
+                <div class="type-filters" id="type-filters">
+                    <button class="filter-btn active" data-type="all">הכל</button>
+                    <button class="filter-btn" data-type="Thinker" data-color="#3b82f6">הוגים</button>
+                    <button class="filter-btn" data-type="Core_Concept" data-color="#10b981">מושגי ליבה</button>
+                    <button class="filter-btn" data-type="Concept" data-color="#f59e0b">מושגים כלליים</button>
+                    <button class="filter-btn" data-type="Thesis_Argument" data-color="#8b5cf6">טיעונים / תזות</button>
+                    <button class="filter-btn" data-type="SchoolOfThought" data-color="#ec4899">אסכולות</button>
+                    <button class="filter-btn" data-type="Thought_Experiment" data-color="#06b6d4">ניסויי מחשבה</button>
+                    <button class="filter-btn" data-type="SourceText" data-color="#6b7280">טקסט מקור</button>
+                </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div id="graph-container" class="graph-canvas-container"></div>
+        </main>
+
+        <!-- Entity Details Drawer (Right Sliding Panel) -->
+        <div class="details-drawer" id="details-drawer">
+            <button class="close-drawer-btn" id="close-drawer" title="סגור פנל">✕</button>
+            <div class="drawer-content" id="drawer-content">
+                <div class="drawer-empty-state">
+                    <h3>אנא בחר מושג בגרף כדי לראות את פרטיו והקשריו המלאים</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Frontend logic script -->
+    <script src="/app.js"></script>
+</body>
+</html>
