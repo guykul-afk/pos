@@ -3,11 +3,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, Dict, Any
 from mcp_client import NotebookLMMCPClient
+from router import SmartRouter
 import uvicorn
 from contextlib import asynccontextmanager
 
 # Global client instance
 mcp_client = NotebookLMMCPClient()
+smart_router = SmartRouter(mcp_client)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -60,18 +62,15 @@ async def get_notebook_id():
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.post("/chat", response_model=ChatResponse, summary="Send message to NotebookLM")
+@app.post("/chat", response_model=ChatResponse, summary="Send message to smart GraphRAG router")
 async def chat_with_notebook(request: ChatRequest):
-    """Sends a query to Google NotebookLM and retrieves the grounded citation-backed response"""
+    """Sends a query through the SmartRouter combining local OKF and NotebookLM"""
     try:
-        res = await mcp_client.chat(request.message, request.notebook_id)
-        if res.get("status") == "error":
-            raise HTTPException(status_code=500, detail=res.get("message", "Unknown error occurred"))
-        
+        res = await smart_router.chat(request.message, request.notebook_id)
         return ChatResponse(
-            status=res.get("status", "success"),
+            status="success",
             response=res.get("response", ""),
-            notebook_id=res.get("notebook_id")
+            notebook_id=request.notebook_id
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
